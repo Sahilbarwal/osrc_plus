@@ -1,16 +1,202 @@
-# flutter_application_1
+# OSRC Plus – Workforce Management & Attendance Tracker
 
-A new Flutter project.
+A Flutter-based workforce management application designed to simplify employee management, attendance tracking, construction-site organisation and salary calculations.
 
-## Getting Started
+OSRC Plus provides separate interfaces for administrators and workers, helping organise day-to-day workforce operations through a mobile application.
 
-This project is a starting point for a Flutter application.
+## 1. Project Overview
 
-A few resources to get you started if this is your first Flutter project:
+Managing construction workers across different activities requires keeping track of employee details, daily attendance, advances and salary calculations.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+OSRC Plus aims to bring these activities together in one application, reducing dependence on scattered manual records and making workforce information easier to organise.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 2. Key Features
+
+### User Authentication
+- Login and registration screens.
+- Separate Admin and Worker roles.
+- Role-based dashboard navigation.
+- Logout functionality.
+
+### Worker Management
+- Add and manage worker records.
+- Store worker names and phone numbers.
+- Set daily salary rates.
+- Categorise workers, including Labour, Electrician, Carpenter, Mason, Plumber, Painter and Supervisor.
+
+### Attendance Management
+- Mark worker attendance.
+- Record attendance dates and times.
+- Capture attendance photographs using the device camera.
+- Store attendance records locally using Hive.
+- View worker attendance history.
+- Delete individual attendance records.
+
+### Construction Site Management
+- Add construction sites with optional location details.
+- Maintain site records.
+- Select images from the gallery or capture them using the camera.
+- Select or record videos.
+- Preview and organise site media.
+
+*Note: The current site-media upload implementation is a placeholder and does not yet upload files to Firebase Storage.*
+
+### Salary Management
+- Calculate salary using attendance records and daily salary rates.
+- Generate monthly salary reports.
+- View effective attendance days.
+- Account for full-day and half-day attendance.
+- Track advance payments.
+- Calculate net payable amounts.
+
+### Advance Management
+- Record advances issued to workers.
+- Add optional notes explaining advances.
+- View advance history.
+- Calculate total advances and remaining salary.
+
+## 3. User Roles
+
+| Administrator | Worker |
+|---|---|
+| Manage workers | Mark attendance |
+| Manage construction sites | View attendance history |
+| Review attendance | Access worker dashboard |
+| Generate salary reports | |
+| Manage workforce records | |
+
+## 4. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Mobile Application | Flutter |
+| Programming Language | Dart |
+| State Management | Provider |
+| Local Database | Hive |
+| Cloud Database Dependency | Cloud Firestore |
+| Firebase Integration Dependency | Firebase Core |
+| File and Image Handling | Image Picker |
+| Permissions | Permission Handler |
+| PDF Generation | PDF |
+| Printing | Printing |
+| CSV Processing | CSV |
+| Date Formatting | Intl |
+
+## 5. Application Architecture
+
+The project follows a modular Flutter architecture.
+
+```text
+OSRC Plus
+   |
+   ├── Screens
+   |    ├── Authentication
+   |    ├── Admin Dashboard
+   |    ├── Worker Dashboard
+   |    ├── Attendance
+   |    ├── Worker Management
+   |    ├── Site Management
+   |    └── Salary Management
+   |
+   ├── Providers
+   |    ├── Auth Provider
+   |    ├── Attendance Provider
+   |    ├── Site Provider
+   |    └── Salary Provider
+   |
+   ├── Models
+   |    ├── User Model
+   |    ├── Attendance Model
+   |    ├── Site Model
+   |    └── Salary Model
+   |
+   ├── Services
+   |    ├── Authentication
+   |    ├── Attendance
+   |    ├── Site
+   |    └── Salary
+   |
+   ├── Utils
+   |    ├── Image Helper
+   |    ├── Storage Helper
+   |    └── Permission Helper
+   |
+   └── Widgets
+        ├── Custom Text Fields
+        ├── Buttons
+        └── Reusable Cards
+```
+
+## 6. Local Storage
+
+The application uses Hive for local attendance persistence.
+
+Attendance records include:
+- Worker name
+- Attendance date
+- Attendance time
+- Local image file path
+
+Worker, site and advance information currently use in-memory collections in parts of the application. These records are not yet backed by a fully implemented cloud database.
+
+## 7. Salary Calculation
+
+The salary calculation uses the following logic:
+
+- Present day = 1 full attendance day.
+- Half day = 0.5 attendance day.
+
+**Gross Salary**
+
+`Effective Attendance Days × Daily Salary Rate`
+
+**Net Pay**
+
+`Gross Salary − Total Advances`
+
+The monthly salary report uses the selected month and year to calculate attendance-based salary.
+
+## 8. Getting Started
+
+### Prerequisites
+- Flutter SDK
+- Dart SDK
+- Android Studio or Visual Studio Code
+- Android emulator or physical Android device
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/Sahilbarwal/osrc_plus.git
+cd osrc_plus
+```
+
+### Install Dependencies
+
+```bash
+flutter pub get
+```
+
+### Run the Application
+
+```bash
+flutter run
+```
+
+## 9. Future Enhancements
+
+- Integrate Firebase Authentication.
+- Implement Firestore-based cloud persistence.
+- Integrate Firebase Storage for site photographs and videos.
+- Synchronise attendance records across devices.
+- Improve salary and payment reporting.
+- Add PDF and CSV export workflows.
+- Strengthen role-based access and data security.
+
+## 10. Project Links
+
+**GitHub Repository:** https://github.com/Sahilbarwal/osrc_plus
+
+---
+
+*OSRC Plus – Simplifying workforce management, attendance and salary tracking.*
