@@ -10,6 +10,25 @@ Managing construction workers across different activities requires keeping track
 
 OSRC Plus aims to bring these activities together in one application, reducing dependence on scattered manual records and making workforce information easier to organise.
 
+
+### Worker Management
+
+![Workers List](Osrc_Results%28outputs%29/3.jpeg)
+
+### Attendance Management
+
+![Attendance](Osrc_Results%28outputs%29/5.jpeg)
+
+### Salary Management
+
+![Monthly Salary Report](Osrc_Results%28outputs%29/6.jpeg)
+
+### Site Management
+
+![Sites](Osrc_Results%28outputs%29/8.jpeg)
+
+![Add Site](Osrc_Results%28outputs%29/9.jpeg)
+
 ## 2. Key Features
 
 ### User Authentication
