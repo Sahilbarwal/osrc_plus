@@ -10,26 +10,39 @@ Managing construction workers across different activities requires keeping track
 
 OSRC Plus aims to bring these activities together in one application, reducing dependence on scattered manual records and making workforce information easier to organise.
 
+## 2. Application Screenshots
+
+The following screenshots demonstrate the user interface and key functionalities of OSRC Plus.
 
 ### Worker Management
 
-![Workers List](Osrc_Results%28outputs%29/3.jpeg)
+<p align="center">
+  <img src="Osrc_Results%28outputs%29/3.jpeg" width="300" alt="Workers List">
+</p>
 
 ### Attendance Management
 
-![Attendance](Osrc_Results%28outputs%29/5.jpeg)
+<p align="center">
+  <img src="Osrc_Results%28outputs%29/5.jpeg" width="300" alt="Attendance Management">
+</p>
 
 ### Salary Management
 
-![Monthly Salary Report](Osrc_Results%28outputs%29/6.jpeg)
+<p align="center">
+  <img src="Osrc_Results%28outputs%29/6.jpeg" width="300" alt="Monthly Salary Report">
+</p>
 
-### Site Management
+### Construction Site Management
 
-![Sites](Osrc_Results%28outputs%29/8.jpeg)
+<p align="center">
+  <img src="Osrc_Results%28outputs%29/8.jpeg" width="300" alt="Sites Screen">
+</p>
 
-![Add Site](Osrc_Results%28outputs%29/9.jpeg)
+<p align="center">
+  <img src="Osrc_Results%28outputs%29/9.jpeg" width="300" alt="Add New Site">
+</p>
 
-## 2. Key Features
+## 3. Key Features
 
 ### User Authentication
 - Login and registration screens.
@@ -74,7 +87,7 @@ OSRC Plus aims to bring these activities together in one application, reducing d
 - View advance history.
 - Calculate total advances and remaining salary.
 
-## 3. User Roles
+## 4. User Roles
 
 | Administrator | Worker |
 |---|---|
@@ -84,7 +97,7 @@ OSRC Plus aims to bring these activities together in one application, reducing d
 | Generate salary reports | |
 | Manage workforce records | |
 
-## 4. Technology Stack
+## 5. Technology Stack
 
 | Component | Technology |
 |---|---|
@@ -101,7 +114,7 @@ OSRC Plus aims to bring these activities together in one application, reducing d
 | CSV Processing | CSV |
 | Date Formatting | Intl |
 
-## 5. Application Architecture
+## 6. Application Architecture
 
 The project follows a modular Flutter architecture.
 
@@ -146,7 +159,7 @@ OSRC Plus
         └── Reusable Cards
 ```
 
-## 6. Local Storage
+## 7. Local Storage
 
 The application uses Hive for local attendance persistence.
 
@@ -158,7 +171,7 @@ Attendance records include:
 
 Worker, site and advance information currently use in-memory collections in parts of the application. These records are not yet backed by a fully implemented cloud database.
 
-## 7. Salary Calculation
+## 8. Salary Calculation
 
 The salary calculation uses the following logic:
 
@@ -175,7 +188,7 @@ The salary calculation uses the following logic:
 
 The monthly salary report uses the selected month and year to calculate attendance-based salary.
 
-## 8. Getting Started
+## 9. Getting Started
 
 ### Prerequisites
 - Flutter SDK
@@ -202,7 +215,7 @@ flutter pub get
 flutter run
 ```
 
-## 9. Future Enhancements
+## 10. Future Enhancements
 
 - Integrate Firebase Authentication.
 - Implement Firestore-based cloud persistence.
@@ -212,7 +225,7 @@ flutter run
 - Add PDF and CSV export workflows.
 - Strengthen role-based access and data security.
 
-## 10. Project Links
+## 11. Project Links
 
 **GitHub Repository:** https://github.com/Sahilbarwal/osrc_plus
 
